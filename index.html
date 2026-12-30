@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="股票投资基础理念：研究企业、管理风险、保持纪律、着眼长期。">
+  <title>股票投资｜理性研究，长期成长</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121e31;
+      --panel-light: #192941;
+      --text: #edf4ff;
+      --muted: #aab9ce;
+      --green: #67d6a6;
+      --blue: #8db8ff;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(103,214,166,.16), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(141,184,255,.12), transparent 26rem),
+        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .5px; }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 14px; }
+    .hero { padding: 82px 0 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+    .eyebrow { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+    h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.12; margin: 16px 0 20px; letter-spacing: -1.5px; }
+    h1 em { color: var(--green); font-style: normal; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 19px; border-radius: 10px; font-weight: 750; font-size: 14px; }
+    .btn-primary { background: var(--green); color: #082016; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .chart-card { background: linear-gradient(145deg, var(--panel-light), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 24px 70px rgba(0,0,0,.25); }
+    .chart-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+    .chart-value { font-size: 32px; font-weight: 800; margin: 8px 0 0; }
+    .chart-note { color: var(--green); font-size: 13px; }
+    .chart { width: 100%; height: 150px; margin-top: 18px; }
+    .chart svg { width: 100%; height: 100%; overflow: visible; }
+    .chart-foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 4px; }
+    section { padding: 48px 0; }
+    .section-head { max-width: 650px; margin-bottom: 24px; }
+    h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 10px; }
+    .section-head p, .card p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 23px; background: rgba(18,30,49,.88); border: 1px solid var(--line); border-radius: 16px; }
+    .number { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+    h3 { margin: 9px 0 8px; font-size: 19px; }
+    .quote { padding: 28px; border-left: 3px solid var(--green); background: rgba(103,214,166,.07); border-radius: 0 14px 14px 0; font-size: 20px; }
+    .quote small { display: block; color: var(--muted); font-size: 13px; margin-top: 12px; }
+    .risk { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .risk strong { color: var(--blue); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 26px 0 36px; font-size: 12px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 55px; gap: 28px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; font-size: 12px; }
+    }
+    @media (max-width: 420px) {
+      .nav-links a:nth-child(2) { display: none; }
+      .wrap { width: min(100% - 28px, 1080px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#">MARKET<span>WISE</span></a>
+      <div class="nav-links">
+        <a href="#principles">投资理念</a>
+        <a href="#process">研究方法</a>
+        <a href="#risk">风险提示</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">STOCK INVESTING · INVEST WITH DISCIPLINE</div>
+        <h1>看懂企业，<br><em>理性投资。</em></h1>
+        <p class="lead">股票投资不只是关注价格涨跌，更是研究企业价值、理解市场变化，并在不确定性中坚持适合自己的投资纪律。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#principles">了解投资理念</a>
+          <a class="btn btn-ghost" href="#risk">先了解风险</a>
+        </div>
+      </div>
+
+      <div class="chart-card" aria-label="示意性市场趋势图">
+        <div class="chart-top"><span>市场观察 · 示意图</span><span>长期视角</span></div>
+        <div class="chart-value">保持耐心与纪律</div>
+        <div class="chart-note">专注研究，不追逐短期噪音</div>
+        <div class="chart">
+          <svg viewBox="0 0 500 150" role="img" aria-label="仅用于视觉展示的抽象趋势线">
+            <defs>
+              <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#67d6a6" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#67d6a6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 122 C35 112 45 120 75 98 S125 105 150 78 S200 91 225 65 S275 83 300 53 S350 68 375 35 S430 48 500 12 L500 150 L0 150Z" fill="url(#area)"/>
+            <path d="M0 122 C35 112 45 120 75 98 S125 105 150 78 S200 91 225 65 S275 83 300 53 S350 68 375 35 S430 48 500 12" fill="none" stroke="#67d6a6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M0 145 H500 M0 100 H500 M0 55 H500" stroke="#ffffff" stroke-opacity=".09" stroke-dasharray="4 7"/>
+          </svg>
+        </div>
+        <div class="chart-foot"><span>研究</span><span>判断</span><span>执行</span><span>复盘</span></div>
+      </div>
+    </div>
+
+    <section class="wrap" id="principles">
+      <div class="section-head">
+        <div class="eyebrow">CORE PRINCIPLES</div>
+        <h2>建立自己的投资框架</h2>
+        <p>不依赖单一消息或情绪做决定。把注意力放在能够研究、验证和持续跟踪的事情上。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="number">01 / RESEARCH</div>
+          <h3>研究企业基本面</h3>
+          <p>了解公司的业务模式、竞争优势、财务状况与长期发展空间，不只看股价故事。</p>
+        </article>
+        <article class="card">
+          <div class="number">02 / DISCIPLINE</div>
+          <h3>制定投资纪律</h3>
+          <p>投资前明确目标、期限和可承受的波动，避免因短期涨跌而频繁改变计划。</p>
+        </article>
+        <article class="card">
+          <div class="number">03 / DIVERSIFY</div>
+          <h3>重视分散配置</h3>
+          <p>理解集中持仓的风险，结合自身情况考虑资产配置，避免把全部资金押在单一标的上。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="process">
+      <div class="section-head">
+        <div class="eyebrow">A PRACTICAL PROCESS</div>
+        <h2>投资前，先问自己四个问题</h2>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="number">STEP 01</div><h3>我为什么买入？</h3><p>写下投资逻辑，以及哪些事实会证明自己的判断需要调整。</p></article>
+        <article class="card"><div class="number">STEP 02</div><h3>我能承受多大风险？</h3><p>评估资金用途、投资期限和可能出现的亏损，不使用无法承受损失的资金冒险。</p></article>
+        <article class="card"><div class="number">STEP 03</div><h3>我会如何跟踪？</h3><p>定期检查企业经营与原有逻辑，而不是只盯着每天的价格变化。</p></article>
+      </div>
+      <div style="margin-top:18px" class="quote">
+        “投资的第一步不是寻找最快的收益，而是理解自己承担的风险。”
+        <small>把研究、耐心和纪律放在决策之前。</small>
+      </div>
+    </section>
+
+    <section class="wrap" id="risk">
+      <div class="risk">
+        <div class="eyebrow">RISK REMINDER</div>
+        <h2>理性看待股票投资</h2>
+        <p><strong>股票价格可能上涨，也可能下跌。</strong> 投资者可能损失部分甚至全部投入资金。历史表现不代表未来结果，任何收益都无法保证。请独立研究，根据自身财务状况和风险承受能力作出决定；必要时咨询合格的专业人士。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© 2026 MARKETWISE · 股票投资教育与信息展示</div>
+      <div>本页面仅用于一般教育和信息分享，不构成投资建议、证券要约或收益承诺。</div>
+    </div>
+  </footer>
+</body>
+</html>
